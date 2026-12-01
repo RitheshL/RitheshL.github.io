@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rithesh L – Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0b0d;--card:#18181c;--text:#f2f2f2;--mute:#9a9aa3;--red:#e50914;
+--hd:'Bebas Neue',Impact,'Arial Narrow',sans-serif;--bd:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:70px;height:100%}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--bd);min-height:100%}
+h1,h2,h3{font-family:var(--hd);letter-spacing:.04em;font-weight:400;margin:0}
+#who{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+#who h1{font-size:clamp(2.4rem,6vw,4rem);margin-bottom:28px}
+.profiles{display:flex;gap:22px;flex-wrap:wrap;justify-content:center}
+.pf{background:none;border:0;color:var(--mute);cursor:pointer;width:128px;font:inherit}
+.pf i{display:block;width:128px;height:128px;border-radius:8px;font-style:normal;font-size:3rem;line-height:128px;color:#fff;border:3px solid transparent;transition:.2s}
+.pf:hover i,.pf:focus-visible i{border-color:#fff;transform:scale(1.06)}
+.pf:hover{color:#fff}.pf b{display:block;margin-top:10px;font-weight:600}
+.pf small{display:block;font-size:.75rem;margin-top:4px}
+#app{display:none}
+nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:20;display:flex;align-items:center;gap:22px;padding:14px 4%;background:linear-gradient(#000c,#0000)}
+nav .logo{font-family:var(--hd);color:var(--red);font-size:1.9rem;letter-spacing:.06em;margin-right:8px}
+nav a{color:#ddd;text-decoration:none;font-size:.85rem}nav a:hover{color:#fff}
+@media(max-width:700px){nav a.h{display:none}}
+.hero{min-height:88vh;display:flex;align-items:flex-end;padding:0 4% 9vh;background:radial-gradient(ellipse at 75% 30%,#5a0a12 0,#0000 55%),linear-gradient(#0b0b0d00 60%,var(--bg)),#14080a}
+.hero .in{max-width:620px}
+.tag{color:var(--red);font-size:.8rem;letter-spacing:.3em;font-weight:600}
+.hero h1{font-size:clamp(3.4rem,13vw,8.5rem);line-height:.92;margin:8px 0 14px}
+.meta{color:var(--mute);font-size:.9rem;margin-bottom:12px}.meta span{color:#46d369;font-weight:600}
+.hero p{color:#d0d0d6;line-height:1.55;margin:0 0 22px}
+.btn{display:inline-block;border:0;border-radius:5px;padding:11px 26px;font:600 1rem var(--bd);cursor:pointer;text-decoration:none;margin-right:10px}
+.b1{background:#fff;color:#000}.b2{background:#6d6d6eb3;color:#fff}
+section{padding:34px 4% 10px}
+section h2{font-size:1.7rem;margin-bottom:14px}
+.row{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 18px;scroll-snap-type:x proximity}
+.card{flex:0 0 auto;width:260px;min-height:150px;border-radius:8px;padding:18px;background:var(--card);scroll-snap-align:start;transition:transform .2s;border:1px solid #ffffff12}
+.card:hover{transform:scale(1.04);border-color:#ffffff40}
+.card h3{font-size:1.35rem;margin-bottom:6px}.card p,.card li{color:var(--mute);font-size:.88rem;line-height:1.5;margin:0}
+.card .when{color:var(--red);font-size:.75rem;font-weight:600;letter-spacing:.08em;margin-bottom:6px}
+.card.w{width:330px}
+.cont .card{width:210px;min-height:110px;display:flex;align-items:flex-end;text-decoration:none;color:#fff;font-family:var(--hd);font-size:1.5rem;letter-spacing:.05em}
+.c1{background:linear-gradient(135deg,#4b1d8f,#18181c)}.c2{background:linear-gradient(135deg,#a8071a,#18181c)}.c3{background:linear-gradient(135deg,#0a5a74,#18181c)}.c4{background:linear-gradient(135deg,#9a6b00,#18181c)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips span{background:#ffffff14;border-radius:20px;padding:5px 12px;font-size:.8rem}
+.badge{display:inline-block;background:var(--red);color:#fff;font-size:.65rem;font-weight:600;padding:2px 7px;border-radius:3px;margin-bottom:8px;letter-spacing:.06em}
+.about{display:flex;gap:28px;flex-wrap:wrap;align-items:center}
+.ph{width:170px;height:170px;border-radius:10px;background:linear-gradient(135deg,#a8071a,#18181c);font:4rem var(--hd);display:grid;place-items:center}
+.about p{flex:1 1 300px;max-width:640px;color:#d0d0d6;line-height:1.65;margin:0}
+footer{padding:40px 4% 50px;color:var(--mute);font-size:.85rem}
+</style>
+</head>
+<body>
+<div id="who">
+  <h1>Who’s watching?</h1>
+  <div class="profiles">
+    <button class="pf" data-p="r"><i style="background:#2b6fd6">R</i><b>Recruiter</b><small>Quick skim of my profile</small></button>
+    <button class="pf" data-p="h"><i style="background:#1d9a6c">M</i><b>Hiring Manager</b><small>Impact and experience</small></button>
+    <button class="pf" data-p="a"><i style="background:#d6a21d">&lt;/&gt;</i><b>Analyst</b><small>Tools and projects</small></button>
+  </div>
+</div>
+
+<div id="app">
+<nav>
+  <span class="logo">RITHESH</span>
+  <a class="h" href="#story">The Full Story</a><a class="h" href="#skills">Skills</a><a class="h" href="#projects">Projects</a><a class="h" href="#about">About</a><a href="#contact">Contact</a>
+</nav>
+
+<header class="hero">
+  <div class="in">
+    <div class="tag">A DATA &amp; PROCESS SERIES</div>
+    <h1>Rithesh L</h1>
+    <div class="meta"><span>4.5+ yrs</span> &nbsp;·&nbsp; Quality &amp; Analytics &nbsp;·&nbsp; Bengaluru &nbsp;·&nbsp; Power BI · SQL · Python</div>
+    <p id="pitch"></p>
+    <a class="btn b1" href="#story">▶ Play my story</a><a class="btn b2" href="#contact">ⓘ Contact me</a>
+  </div>
+</header>
+
+<section class="cont">
+  <h2>Continue Exploring</h2>
+  <div class="row">
+    <a class="card c1" href="#story">The Full Story</a>
+    <a class="card c2" href="#skills">My Skills</a>
+    <a class="card c3" href="#projects">My Projects</a>
+    <a class="card c4" href="#edu">Education</a>
+  </div>
+</section>
+
+<section id="story">
+  <h2>The Full Story</h2>
+  <div class="row">
+    <div class="card w"><div class="when">APR 2026 – PRESENT</div><h3>Assistant Manager – Projects</h3><p>Shiva Analyticals India Pvt Ltd, Bengaluru. Moved from lab analytics into project management, owning delivery and client-facing coordination.</p></div>
+    <div class="card w"><div class="when">JUL 2023 – MAR 2026</div><h3>Senior Chemist – Process Improvement &amp; Analytics</h3><p>Managed Nadcap and AS9100 audit processes, ran the LIMS (Caliber), and used data to improve lab processes.</p></div>
+    <div class="card w"><div class="when">MAR 2022 – JUN 2023</div><h3>Quality Control Analyst</h3><p>Syngene International. Hands-on analytical testing and quality control in a regulated environment.</p></div>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>My Skill Universe</h2>
+  <div class="row">
+    <div class="card"><h3>Analytics &amp; BI</h3><div class="chips"><span>Power BI</span><span>Tableau</span><span>Excel VBA</span></div></div>
+    <div class="card"><h3>Data &amp; Code</h3><div class="chips"><span>SQL</span><span>Python</span></div></div>
+    <div class="card"><h3>Quality Systems</h3><div class="chips"><span>Nadcap</span><span>AS9100</span><span>LIMS (Caliber)</span></div></div>
+    <div class="card"><h3>Process</h3><div class="chips"><span>Lean Six Sigma (Green Belt, in progress)</span><span>Project Management</span></div></div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Top Projects</h2>
+  <div class="row">
+    <!-- EDIT: replace titles, text and add links when each project is done -->
+    <div class="card w"><span class="badge">COMING SOON</span><h3>IRCTC Business Analytics</h3><p>Multi-page Power BI dashboard on simulated railway bookings: trends, revenue mix, routes, stations, NPS.</p></div>
+    <div class="card w"><span class="badge">COMING SOON</span><h3>YouTube Channel Analytics</h3><p>Python + YouTube Data API feeding a competitor and engagement dashboard.</p></div>
+    <div class="card w"><span class="badge">COMING SOON</span><h3>Lab &amp; Audit Insights</h3><p>Dashboard concept for turnaround time, audit findings and process KPIs, built on anonymised or simulated data.</p></div>
+  </div>
+</section>
+
+<section id="edu">
+  <h2>Education &amp; Credentials</h2>
+  <div class="row">
+    <div class="card"><div class="when">DEGREE</div><h3>MSc Industrial Chemistry</h3><p>Mangalore University</p></div>
+    <div class="card"><div class="when">PG DIPLOMA</div><h3>Data Analytics</h3><p>Ze Learning Labb</p></div>
+    <div class="card"><div class="when">IN PROGRESS</div><h3>Lean Six Sigma Green Belt</h3><p>Process improvement certification</p></div>
+  </div>
+</section>
+
+<section id="about">
+  <h2>About Me</h2>
+  <div class="about"><div class="ph">RL</div>
+  <p>I started in analytical labs and quality control, where audits and accuracy are non-negotiable. Over four-plus years I moved into process improvement, analytics and now project management. I enjoy turning messy operational data into dashboards that people actually use, and I’m building my data analytics portfolio in public.</p></div>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <!-- EDIT: put your real email and LinkedIn URL in the two links below -->
+  <a class="btn b1" href="mailto:your-email@example.com">✉ Email me</a><a class="btn b2" href="https://www.linkedin.com/in/your-profile" target="_blank" rel="noopener">LinkedIn</a>
+</section>
+<footer>© 2026 Rithesh L · Based in Mangalore, Karnataka</footer>
+</div>
+
+<script>
+var pitch={r:'Data analyst with a quality and process background. Power BI, SQL, Python, plus Nadcap and AS9100 audit experience.',
+h:'I run projects and audits with data: from LIMS-managed labs to dashboards that show where processes can improve.',
+a:'Star-schema thinking, DAX measures and Python pipelines, applied to real operational data. Projects below.'};
+document.querySelectorAll('.pf').forEach(function(b){b.addEventListener('click',function(){
+document.getElementById('pitch').textContent=pitch[b.dataset.p];
+document.getElementById('who').style.display='none';document.getElementById('app').style.display='block';window.scrollTo(0,0);});});
+</script>
+</body>
+</html>
